@@ -51,14 +51,14 @@ app.post('/subscribe', async (req, res) => {
   };
 
   // Forward to Zapier webhook
-  const zapierUrl = process.env.ZAPIER_WEBHOOK_URL;
-  if (!zapierUrl) {
-    console.error('ZAPIER_WEBHOOK_URL not set');
+  const webhookUrl = process.env.WEBHOOK_URL;
+  if (!webhookUrl) {
+    console.error('WEBHOOK_URL not set');
     return res.status(500).json({ error: 'Server misconfiguration' });
   }
 
   try {
-    const zapRes = await fetch(zapierUrl, {
+    const zapRes = await fetch(webhookUrl, {
       method:  'POST',
       headers: { 'Content-Type': 'application/json' },
       body:    JSON.stringify(payload),
